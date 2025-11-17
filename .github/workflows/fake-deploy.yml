@@ -1,0 +1,25 @@
+﻿name: Simulated Deploy (fake)
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  simulate-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Show repo info
+        run: |
+          echo "Repository: "
+          echo "Ref: "
+          echo "Commit: "
+
+      - name: Simulate docker-compose deploy
+        run: |
+          echo ">>> Simulated deploy — no real servers touched"
+          echo "docker-compose up -d --build (simulated)"
+          sleep 1
+          echo "Deployment simulation complete"
